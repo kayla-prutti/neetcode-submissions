@@ -1,0 +1,17 @@
+class Solution {
+    /**
+     * @param {number[]} nums
+     * @param {number} k
+     * @return {number[]}
+     */
+    topKFrequent(nums: number[], k: number): number[] {
+        let map = new Map();
+        for(let i=0; i<nums.length; i++){
+            map.set(nums[i], (map.get(nums[i]) ?? 0) + 1);
+        } 
+        const arr = [...map.entries()]
+        arr.sort((a,b) => b[1]-a[1]) 
+        const sliced = arr.slice(0, k)
+        return sliced.map(item => item[0]);  
+    }
+}
